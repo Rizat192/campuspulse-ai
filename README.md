@@ -2,6 +2,12 @@
 
 CampusPulse AI is an autonomous study assistant for students. It saves assignment deadlines, checks GitHub assignment repositories and builds a weekly study plan. The agent runs on Gemini with Google ADK, uses a custom MCP server for real data and actions, and is deployed to Vertex AI Agent Engine (Reasoning Engine).
 
+## Demo video
+
+[![CampusPulse AI demo](https://img.youtube.com/vi/7SRrtDjpz9k/hqdefault.jpg)](https://youtu.be/7SRrtDjpz9k)
+
+Watch on YouTube: https://youtu.be/7SRrtDjpz9k
+
 ## Live deployment
 
 | Component | Address |
