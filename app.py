@@ -1,3 +1,4 @@
+import json
 import os
 import uuid
 
@@ -56,10 +57,13 @@ def to_step(part):
 def show_step(container, step):
     kind, name, data = step
     if kind == "Thought":
-        container.markdown(f"**{kind}:** {data}")
+        container.markdown("**Thought**")
+        container.caption(data)
+    elif kind == "Tool call":
+        container.markdown(f"**Tool call** `{name}` `{json.dumps(data, ensure_ascii=False)}`")
     else:
-        container.markdown(f"**{kind}:** `{name}`")
-        container.json(data, expanded=True if kind == "Tool call" else 2)
+        container.markdown(f"**Tool result** `{name}`")
+        container.json(data, expanded=False)
 
 
 st.set_page_config(page_title="CampusPulse AI")
@@ -85,7 +89,7 @@ if prompt := st.chat_input("Ask about deadlines, your week or an assignment repo
     with st.chat_message("user"):
         st.markdown(prompt)
     with st.chat_message("assistant"):
-        status = st.status("Agent is reasoning and calling tools", expanded=True)
+        status = st.status("Agent is thinking", expanded=True)
         steps, answer = [], ""
         for event in agent.stream_query(user_id=USER_ID, session_id=st.session_state.session_id, message=prompt):
             for part in (event.get("content") or {}).get("parts") or []:
@@ -93,8 +97,9 @@ if prompt := st.chat_input("Ask about deadlines, your week or an assignment repo
                 if step:
                     steps.append(step)
                     show_step(status, step)
+                    status.update(label=f"Step {len(steps)}: {step[0]} {step[1]}".strip(), expanded=True)
                 else:
                     answer += part.get("text", "")
-        status.update(label=f"Reasoning loop: {len(steps)} steps", state="complete", expanded=False)
+        status.update(label=f"Reasoning loop: {len(steps)} steps", state="complete", expanded=True)
         st.markdown(answer)
     st.session_state.messages.append({"role": "assistant", "text": answer, "steps": steps})
