@@ -2,6 +2,7 @@ import os
 from datetime import date, timedelta
 
 from google.adk.agents import Agent
+from google.adk.models import Gemini
 from google.adk.planners import BuiltInPlanner
 from google.adk.tools.mcp_tool import McpToolset, StreamableHTTPConnectionParams
 from google.genai import types
@@ -48,7 +49,7 @@ def plan_week(deadlines: list[Deadline], hours_per_day: int = 3) -> list[dict]:
 
 root_agent = Agent(
     name="campuspulse",
-    model=os.getenv("MODEL", "gemini-3.5-flash"),
+    model=Gemini(model=os.getenv("MODEL", "gemini-3.5-flash"), client_kwargs={"location": "global"}),
     description="Student assistant for deadlines, weekly plans and GitHub assignment repositories.",
     instruction=INSTRUCTION,
     tools=[

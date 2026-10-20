@@ -2,6 +2,15 @@
 
 CampusPulse AI is an autonomous study assistant for students. It saves assignment deadlines, checks GitHub assignment repositories and builds a weekly study plan. The agent runs on Gemini with Google ADK, uses a custom MCP server for real data and actions, and is deployed to Vertex AI Agent Engine (Reasoning Engine).
 
+## Live deployment
+
+| Component | Address |
+|---|---|
+| Agent on Vertex AI Agent Engine | `projects/186594060702/locations/us-central1/reasoningEngines/1684122235142406144` |
+| MCP server on Cloud Run | `https://campus-mcp-186594060702.us-central1.run.app/mcp` |
+
+![UI connected to the deployed agent](docs/ui_engine.jpg)
+
 ## Architecture
 
 ```mermaid
@@ -65,7 +74,7 @@ docs/                    presentation and screenshots
 
 1. Create a venv with Python 3.12 (`python -m venv .venv`) and activate it (`.venv\Scripts\activate` on Windows, `source .venv/bin/activate` on macOS and Linux).
 2. Install packages with `pip install -r requirements.txt`.
-3. Copy `.env.example` to `.env` and leave `AGENT_ENGINE_ID` empty. For the model use Vertex AI (`GOOGLE_GENAI_USE_VERTEXAI=TRUE` and `gcloud auth application-default login`) or a Gemini API key (`GOOGLE_GENAI_USE_VERTEXAI=FALSE` and `GOOGLE_API_KEY`).
+3. Copy `.env.example` to `.env`, fill your project and leave `AGENT_ENGINE_ID` empty. Run `gcloud auth application-default login` so the agent can call Gemini on Vertex AI.
 4. Start the MCP server with `python mcp_server/server.py`.
 5. In a second terminal start the UI with `streamlit run app.py`.
 
@@ -97,6 +106,8 @@ python deploy.py
 The script prints `AGENT_ENGINE_ID=projects/.../reasoningEngines/...`. Put this value into `.env`.
 
 4. Run `streamlit run app.py`. The UI now sends every question to the deployed agent through the Agent Engine API.
+
+Gemini 3.5 Flash is served from the Vertex AI `global` endpoint, so the agent sets `location="global"` for the model while Agent Engine itself runs in `us-central1`.
 
 Vertex AI Reasoning Engine is now called Agent Engine (Agent Runtime in the newest Google docs). `client.agent_engines.create` creates the same `reasoningEngines` resource as `reasoning_engines.ReasoningEngine.create` in the older SDK.
 

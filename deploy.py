@@ -23,7 +23,10 @@ remote_agent = client.agent_engines.create(
         "description": "Student assistant with MCP tools for deadlines and GitHub repos.",
         "requirements": [
             f"google-cloud-aiplatform[agent_engines,adk]=={version('google-cloud-aiplatform')}",
-            f"google-adk=={version('google-adk')}",
+            f"google-adk[mcp]=={version('google-adk')}",
+            f"mcp=={version('mcp')}",
+            f"pydantic=={version('pydantic')}",
+            f"cloudpickle=={version('cloudpickle')}",
         ],
         "extra_packages": ["campus_agent"],
         "staging_bucket": os.environ["STAGING_BUCKET"],
